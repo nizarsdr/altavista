@@ -1,0 +1,485 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Alta Vista — design tokens
+   Palette (LegaC): navy, secondary navy, white, warm stone, steel accent.
+   No reds, oranges, pinks, purples or teals. Ever.
+   ========================================================================== */
+
+@theme {
+  --color-navy: #141c2b;
+  --color-navy-2: #2a3f5a;
+  --color-stone: #edebe6;
+  --color-stone-2: #e3e0d9; /* one step darker stone, for table zebra / hovers */
+  --color-white: #ffffff;
+  --color-steel: #9db4cf; /* accent: hover, active, pins, live dot — never body text on stone */
+  --color-mute: #5b6676; /* secondary text on stone; 4.9:1 on stone (AA) */
+  --color-mute-dark: #a9b2bf; /* secondary text on navy; 8.0:1 on navy */
+
+  --font-sans: var(--font-grotesk), "Neue Haas Grotesk Display", "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+}
+
+:root {
+  /* Grid */
+  --margin: clamp(1.25rem, 4.2vw, 5rem);
+  --gutter: clamp(0.75rem, 1.4vw, 1.75rem);
+  --max: 160rem; /* 2560px */
+  --nav-h: 4.5rem;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 1s;
+  --dur-s: 0.8s;
+  --dur-l: 1.4s;
+
+  /* Hairline colour switches with the surface */
+  --rule: rgb(42 63 90 / 0.28);
+  --rule-strong: #2a3f5a;
+  --fg: var(--color-navy);
+  --fg-mute: var(--color-mute);
+  --bg: var(--color-stone);
+
+  color-scheme: light;
+}
+
+/* Surfaces. A section can declare data-surface="navy" to flip ink. */
+.surface-navy,
+[data-surface="navy"] {
+  --rule: rgb(255 255 255 / 0.18);
+  --rule-strong: rgb(255 255 255 / 0.5);
+  --fg: var(--color-white);
+  --fg-mute: var(--color-mute-dark);
+  --bg: var(--color-navy);
+  background: var(--bg);
+  color: var(--fg);
+}
+.surface-white,
+[data-surface="white"] {
+  --bg: var(--color-white);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-stone);
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "ss01" 1, "cv11" 1; /* tabular figures everywhere */
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+  }
+  ::selection {
+    background: var(--color-steel);
+    color: var(--color-navy);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  /* Visible, consistent focus for keyboard users (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+  }
+  .surface-navy :focus-visible,
+  [data-surface="navy"] :focus-visible {
+    outline-color: var(--color-steel);
+  }
+  button {
+    cursor: pointer;
+    text-transform: inherit; /* UA sets none; labels rely on inheritance */
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+}
+
+/* ==========================================================================
+   Grid
+   ========================================================================== */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--margin);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+  .rule-t {
+    border-top: 1px solid var(--rule);
+  }
+  .rule-b {
+    border-bottom: 1px solid var(--rule);
+  }
+  .rule-l {
+    border-left: 1px solid var(--rule);
+  }
+  .rule-r {
+    border-right: 1px solid var(--rule);
+  }
+
+  /* ========================================================================
+     Typography
+     Display: light, tight. Labels: small caps-like uppercase, wide tracking.
+     ======================================================================== */
+  .t-display-xl {
+    font-weight: 300;
+    font-size: clamp(3.25rem, 9.2vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+  }
+  .t-display-l {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 6vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  .t-display-m {
+    font-weight: 300;
+    font-size: clamp(2rem, 3.8vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .t-heading {
+    font-weight: 400;
+    font-size: clamp(1.375rem, 1.9vw, 2rem);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+  }
+  .t-lead {
+    font-weight: 350;
+    font-size: clamp(1.125rem, 1.35vw, 1.5rem);
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+  }
+  .t-body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .t-label {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-num {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  .mute {
+    color: var(--fg-mute);
+  }
+
+  /* ========================================================================
+     Links and buttons
+     ======================================================================== */
+
+  /* Wipe underline: a 1px line that wipes in from the left on hover */
+  .u-wipe {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size var(--dur-s) var(--ease);
+    padding-bottom: 2px;
+  }
+  .u-wipe:hover,
+  .u-wipe:focus-visible,
+  .u-wipe[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Rectangular button with hairline border. No pills, no shadows. */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: 3.25rem;
+    padding: 0 1.5rem;
+    border: 1px solid var(--rule-strong);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg);
+    overflow: hidden;
+    isolation: isolate;
+    transition: color var(--dur-s) var(--ease), border-color var(--dur-s) var(--ease);
+  }
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fg);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform var(--dur-s) var(--ease);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    color: var(--bg);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: scaleY(1);
+  }
+  .btn-arrow {
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+    position: relative;
+  }
+  .btn-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    transform: rotate(45deg);
+    transform-origin: 100% 0;
+  }
+
+  /* Live indicator dot (steel) */
+  .live-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background: var(--color-steel);
+    border-radius: 50%;
+  }
+}
+
+/* Screen-reader only */
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Film grain: 3% SVG noise over everything, non-interactive */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Preloader is hidden before paint on repeat visits, for reduced motion and without JS */
+html[data-intro="seen"] .av-preloader {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .av-preloader {
+    display: none;
+  }
+}
+
+/* Marquee */
+@keyframes av-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.av-marquee {
+  animation: av-marquee 60s linear infinite;
+  width: max-content;
+}
+.split-line {
+  padding-bottom: 0.04em;
+}
+
+/* Map leader line draws in; card fades up */
+.av-leader {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: av-draw 0.9s var(--ease) forwards;
+}
+.av-card {
+  animation: av-fade 0.8s var(--ease) 0.15s both;
+}
+@keyframes av-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes av-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Range input: hairline track, square thumb */
+.av-range {
+  appearance: none;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.av-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--rule-strong);
+}
+.av-range::-moz-range-track {
+  height: 1px;
+  background: var(--rule-strong);
+}
+.av-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--color-steel);
+  border: 1px solid var(--color-navy);
+}
+.av-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--color-steel);
+  border: 1px solid var(--color-navy);
+}
+.av-range:focus-visible {
+  outline: 1px solid var(--color-navy);
+  outline-offset: 6px;
+}
+
+/* Form fields: hairline below; focus line wipes in from the left */
+.av-field {
+  position: relative;
+}
+.av-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+  font-size: 1rem;
+  color: var(--fg);
+  outline: none;
+}
+.av-field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--fg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--dur) var(--ease);
+}
+.av-field:focus-within::after {
+  transform: scaleX(1);
+  height: 2px;
+}
+.av-field:has(textarea)::after {
+  bottom: 6px;
+}
+.av-input:user-invalid {
+  border-bottom-color: var(--fg);
+  border-bottom-style: dashed;
+}
+.av-check {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.av-check:checked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--fg);
+}
+.av-check:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 3px;
+}
+.av-panel {
+  animation: av-panel 0.9s var(--ease) both;
+}
+@keyframes av-panel {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
