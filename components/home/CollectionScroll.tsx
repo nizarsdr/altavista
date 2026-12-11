@@ -79,7 +79,7 @@ export function CollectionScroll({
         </div>
 
         {/* Track */}
-        <div className="mt-10 flex-1 overflow-x-auto overscroll-x-contain lg:mt-12 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory lg:snap-none">
+        <div className="mt-10 flex-1 overflow-x-auto overscroll-x-contain lg:mt-12 lg:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory scroll-px-[var(--margin)] lg:snap-none">
           <div ref={track} className="flex h-full w-max gap-[var(--gutter)] pl-[var(--margin)] pr-[var(--margin)] will-change-transform">
             {items.map((it, i) => (
               <article key={it.ref} className="group relative flex w-[82vw] shrink-0 snap-start flex-col sm:w-[60vw] lg:w-[44vw] xl:w-[38vw]">

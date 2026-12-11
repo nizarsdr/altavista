@@ -46,7 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: dict.meta.title,
       description: dict.meta.description,
       locale,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: dict.meta.siteName }],
     },
+    twitter: { card: "summary_large_image", images: ["/og.png"] },
   };
 }
 
@@ -60,6 +62,21 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale as Locale);
+  // Organisation schema. Address and phone values are PLACEHOLDERS (content/site.ts).
+  const agentLd = {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    name: company.name,
+    url: `${company.siteUrl}/${locale}`,
+    logo: `${company.siteUrl}/brand/alta-vista-logo-navy.svg`,
+    email: company.email,
+    areaServed: { "@type": "Country", name: "Italy" },
+    parentOrganization: { "@type": "Organization", name: "LegaC Capital AG", url: company.endorsement.url },
+    address: [
+      { "@type": "PostalAddress", addressLocality: "Zug", addressCountry: "CH" },
+      { "@type": "PostalAddress", addressLocality: "Milano", addressCountry: "IT" },
+    ],
+  };
 
   return (
     <html lang={locale} className={`${grotesk.variable} ${plexMono.variable}`} suppressHydrationWarning>
@@ -70,6 +87,7 @@ export default async function LocaleLayout({
         </noscript>
       </head>
       <body id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agentLd) }} />
         <Preloader />
         <SmoothScroll />
         <ScrollProgress />
