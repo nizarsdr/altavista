@@ -33,19 +33,13 @@ export default async function RegionsPage({ params }: { params: Promise<{ locale
             </div>
           </div>
           <Reveal as="ol" className="col-span-12 md:col-span-6 lg:col-span-6 lg:col-start-7">
-            {regions.map((r, i) => {
-              const n = getPropertiesByRegion(r.id).length;
-              return (
+            {regions.map((r) => {
+                            return (
                 <li key={r.id} data-reveal-item className="rule-t last:rule-b">
-                  <Link href={href(locale, `/regions/${r.id}`)} className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 py-7" data-cursor={d.regionsPage.read}>
-                    <span className="t-mono mute">{String(i + 1).padStart(2, "0")}</span>
+                  <Link href={href(locale, `/regions/${r.id}`)} className="group block py-7" data-cursor={d.regionsPage.read}>
                     <span>
                       <span className="t-heading block"><span className="u-wipe">{r.name}</span></span>
                       <span className="t-small mute mt-2 block max-w-[46ch]">{r.essay[0]}</span>
-                    </span>
-                    <span className="t-mono text-right">
-                      {String(n).padStart(2, "0")}
-                      <span className="t-label mute block">{d.regionsPage.residences}</span>
                     </span>
                   </Link>
                 </li>

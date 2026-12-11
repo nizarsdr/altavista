@@ -36,9 +36,10 @@ first-class data, set in mono / tabular figures.
 
 ## Grid
 - 12 columns (`.grid-12`) inside `.wrap` (fluid margin 20–80px, max 2560px, gutter 12–28px).
-- 1px hairlines (`rule-t/b/l/r`, colour `--rule` which flips on navy surfaces).
-- "+" crosshairs (`<Crosshair/>`) at rule ends / grid intersections.
-- Section openers: `<SectionHead index="02" label="Approach" />`.
+- 1px hairlines (`rule-t/b/l/r`, colour `--rule` which flips on navy surfaces) — only
+  where they separate rows of a list. No decorative rules around sections.
+- Crosshairs are retired (`<Crosshair/>` renders nothing); don't add new ones.
+- Section openers: `<SectionHead label="Approach" />` — a single muted label, no number.
 - Asymmetric but rigorously aligned layouts; generous negative space.
 - Shift + G toggles a grid overlay on any page.
 
@@ -52,6 +53,15 @@ first-class data, set in mono / tabular figures.
 - Reveals: masked line reveals, wipes, hairlines drawing, slow crossfades.
 - Always honour `prefers-reduced-motion`: static fallbacks, no smooth scroll, no parallax.
 - Simplified effects on mobile and low-power devices; heavy effects lazy-loaded.
+
+## Simplicity (revised after first review)
+The client found v1 too busy. Default to less:
+- Show only the numbers a buyer needs: location, type, area, plot, bedrooms, price.
+  No coordinates, bearings, counters, "01 / 04" indices or list numbering in the UI.
+  (Coordinates stay in data and JSON-LD.)
+- Mono type only where a figure is genuinely tabular; otherwise `t-small`.
+- Contour field only in the home hero. No clocks, no custom cursor, no scroll-progress bar.
+- One idea per section; remove before adding.
 
 ## Components / UI rules
 - Buttons: rectangular, 1px border, fill wipes up on hover (`.btn`). No pill shapes.

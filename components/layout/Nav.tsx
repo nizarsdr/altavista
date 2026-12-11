@@ -6,7 +6,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MenuOverlay } from "./MenuOverlay";
-import { MilanClock } from "@/components/ui/MilanClock";
 import { navItems } from "@/lib/nav";
 import { href, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/i18n/en";
@@ -92,9 +91,6 @@ export function Nav({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           </nav>
 
           <div className="flex items-center gap-6">
-            <span className="hidden 2xl:block">
-              <MilanClock label={dict.nav.milan} />
-            </span>
             <LocaleSwitcher locale={locale} label={dict.a11y.language} className="hidden md:flex" />
             <button
               ref={menuBtn}

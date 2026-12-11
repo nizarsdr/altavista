@@ -81,12 +81,7 @@ export function Gallery({ items, labels }: { items: GalleryItem[]; labels: { ope
               <span className="relative block overflow-hidden" style={{ aspectRatio: `${it.w} / ${it.h}` }}>
                 <Image src={it.src} alt="" fill sizes={i === 0 ? "100vw" : "(min-width: 768px) 45vw, 100vw"} placeholder={it.blur ? "blur" : "empty"} blurDataURL={it.blur} className="object-cover transition-transform duration-[1400ms] ease-[var(--ease)] group-hover:scale-[1.02]" />
               </span>
-              <span className="mt-3 flex items-baseline justify-between gap-4 rule-t pt-3">
-                <span className="t-small">{it.caption}</span>
-                <span className="t-mono mute shrink-0">
-                  {String(i + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-                </span>
-              </span>
+              <span className="t-small mute mt-3 block">{it.caption}</span>
             </button>
           </li>
         ))}

@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { LocaleSwitcher } from "./LocaleSwitcher";
-import { MilanClock } from "@/components/ui/MilanClock";
 import { navItems } from "@/lib/nav";
 import { href, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/i18n/en";
@@ -108,7 +107,6 @@ export function MenuOverlay({
               }}
             >
               <Link href={href(locale, item.path)} className="flex items-baseline gap-5 py-4">
-                <span className="t-mono mute w-6">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[clamp(2rem,9vw,3.5rem)] font-light leading-none tracking-[-0.035em]">
                   {dict.nav[item.key]}
                 </span>
@@ -120,7 +118,6 @@ export function MenuOverlay({
 
       <div className="wrap flex items-center justify-between py-6 rule-t">
         <LocaleSwitcher locale={locale} label={dict.a11y.language} />
-        <MilanClock label={dict.nav.milan} />
       </div>
     </div>
   );

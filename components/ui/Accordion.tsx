@@ -21,7 +21,6 @@ export function Accordion({ items, start = 1 }: { items: { title: string; text: 
                 onClick={() => setOpen(on ? null : i)}
                 className="group grid w-full grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-7 text-left md:grid-cols-[5rem_1fr_auto]"
               >
-                <span className="t-mono mute">{String(i + start).padStart(2, "0")}</span>
                 <span className="t-display-m normal-case">{it.title}</span>
                 <span aria-hidden="true" className="relative h-4 w-4 self-center">
                   <span className="absolute left-0 top-1/2 h-px w-full bg-current" />

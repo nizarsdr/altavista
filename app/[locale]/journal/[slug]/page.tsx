@@ -64,7 +64,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ locale
           {more.map((m) => (
             <li key={m.slug} className="col-span-12 md:col-span-6">
               <Link href={href(locale, `/journal/${m.slug}`)} className="t-heading u-wipe">{m.title}</Link>
-              <p className="t-mono mute mt-2">{m.category} · {fmtDate(m.date, locale)}</p>
+              <p className="t-small mute mt-2">{m.category} · {fmtDate(m.date, locale)}</p>
             </li>
           ))}
         </ul>

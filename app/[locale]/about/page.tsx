@@ -6,7 +6,6 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Reveal } from "@/components/motion/Reveal";
-import { MilanClock } from "@/components/ui/MilanClock";
 import { Logo } from "@/components/brand/Logo";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
@@ -38,14 +37,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
       {/* Offices: Swiss base and Italian presence */}
       <section className="wrap pb-24 md:pb-36" aria-labelledby="offices">
-        <SectionHead index="01" label={a.officesLabel} aside={<MilanClock label={d.nav.milan} />} />
+        <SectionHead index="01" label={a.officesLabel} />
         <h2 id="offices" className="sr-only">{a.officesLabel}</h2>
         <Reveal className="mt-10 grid-12 gap-y-12">
           {offices.map((o, i) => (
             <div key={o.key} data-reveal-item className={`col-span-12 md:col-span-6 ${i ? "md:rule-l md:pl-[var(--gutter)]" : ""}`}>
               <p className="t-display-l">{a[o.key].name}</p>
               <p className="t-label mt-4">{a[o.key].role}</p>
-              <p className="t-mono mute mt-2">{o.coords} · {o.alt}</p>
               <p className="t-body mute mt-6 max-w-[38ch]">{a[o.key].text}</p>
               {/* PLACEHOLDER address */}
               <address className="t-small mt-6 not-italic">{o.lines.map((l) => <span key={l} className="block">{l}</span>)}</address>
@@ -62,7 +60,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {a.team.map((m, i) => (
             <li key={i} data-reveal-item className="col-span-6 md:col-span-3">
               <div className="flex aspect-[4/5] items-end border border-[var(--rule)] bg-stone-2/60 p-4">
-                <span className="t-mono mute">PORTRAIT · {String(i + 1).padStart(2, "0")}</span>
+                <span className="t-small mute">Portrait</span>
               </div>
               <p className="t-small mt-4">{m.name}</p>
               <p className="t-label mute mt-1">{m.role}</p>

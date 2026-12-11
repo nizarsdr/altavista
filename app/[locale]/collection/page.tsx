@@ -22,7 +22,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
 
   return (
     <>
-      <PageHeader index="04" label={d.nav.collection} title={d.index.title} lead={d.index.lead} aside={<p className="t-mono mute">{d.index.indicative}</p>} seed={7} />
+      <PageHeader index="04" label={d.nav.collection} title={d.index.title} lead={d.index.lead} />
       <section className="wrap pb-28 md:pb-40">
         <CollectionIndex
           rows={toRows(locale, d.labels.onRequest)}

@@ -109,7 +109,7 @@ export const en = {
   },
   index: {
     title: "Index",
-    lead: "The full collection, as a register. Sort by any column; filter by region, type, price and area.",
+    lead: "The full collection. Filter by region or type.",
     count: "Residences",
     views: { table: "Table", map: "Map", gallery: "Gallery" },
     view: "View",
@@ -185,7 +185,7 @@ export const en = {
     dossier: "Download dossier (PDF)",
     dossierNote: "Placeholder dossier",
     enquire: "Enquire",
-    enquireTitle: "Enquire about",
+    enquireTitle: "Enquire about this residence",
     enquireText: "Write to us about this residence. We reply personally, usually within one working day.",
     enquireMessage: "I would like to receive further information about",
     nextResidence: "Next residence",

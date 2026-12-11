@@ -38,7 +38,7 @@ export default async function RegionPage({ params }: { params: Promise<{ locale:
 
   return (
     <>
-      <PageHeader index={`06.${String(all.indexOf(r) + 1).padStart(2, "0")}`} label={d.nav.regions} title={r.name} aside={<p className="t-mono mute">{coords(r.coords)}</p>} lead={r.essay[0]} seed={17 + all.indexOf(r)} />
+      <PageHeader index={`06.${String(all.indexOf(r) + 1).padStart(2, "0")}`} label={d.nav.regions} title={r.name} lead={r.essay[0]} seed={17 + all.indexOf(r)} />
 
       <section className="wrap pb-24 md:pb-36">
         <div className="grid-12 gap-y-14">
@@ -53,7 +53,7 @@ export default async function RegionPage({ params }: { params: Promise<{ locale:
               {r.facts.map((f) => (
                 <div key={f.label} data-reveal-item className="rule-b py-4">
                   <dt className="t-label mute">{f.label}</dt>
-                  <dd className="t-mono mt-2">{f.value}</dd>
+                  <dd className="t-small mt-2">{f.value}</dd>
                 </div>
               ))}
             </Reveal>
@@ -71,7 +71,7 @@ export default async function RegionPage({ params }: { params: Promise<{ locale:
       </section>
 
       <section className="wrap pb-24 md:pb-36" aria-labelledby="region-res">
-        <SectionHead index="02" label={d.regionsPage.residences} aside={String(props.length).padStart(2, "0")} />
+        <SectionHead index="02" label={d.regionsPage.residences} />
         <h2 id="region-res" className="sr-only">{d.regionsPage.residences}</h2>
         {rows.length === 0 ? (
           <div className="mt-10 grid-12 gap-y-6">
@@ -88,13 +88,12 @@ export default async function RegionPage({ params }: { params: Promise<{ locale:
                   <span className="relative col-span-12 aspect-[16/10] overflow-hidden md:col-span-3">
                     <Image src={p.src} alt="" fill sizes="(min-width:768px) 25vw, 100vw" placeholder={p.blur ? "blur" : "empty"} blurDataURL={p.blur} className="object-cover transition-transform duration-[1400ms] ease-[var(--ease)] group-hover:scale-[1.04]" />
                   </span>
-                  <span className="t-mono mute col-span-3 md:col-span-1 md:col-start-5">{p.ref}</span>
                   <span className="col-span-9 md:col-span-4">
                     <span className="t-heading block"><span className="u-wipe">{p.title}</span></span>
-                    <span className="t-mono mute mt-1 block">{p.locality} · {p.fAltitude}</span>
+                    <span className="t-small mute mt-1 block">{p.locality}</span>
                   </span>
-                  <span className="t-mono col-span-6 md:col-span-1">{p.fLiving}</span>
-                  <span className="t-mono col-span-6 text-right md:col-span-2">{p.fPrice}</span>
+                  <span className="t-small col-span-6 md:col-span-1">{p.fLiving}</span>
+                  <span className="t-small col-span-6 text-right md:col-span-2">{p.fPrice}</span>
                 </Link>
               </li>
             ))}

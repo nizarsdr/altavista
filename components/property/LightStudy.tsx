@@ -126,10 +126,6 @@ export function LightStudy({
               </g>
             );
           })}
-          {Array.from({ length: 36 }, (_, i) => {
-            const a = (i * 10 - 90) * (Math.PI / 180);
-            return <line key={i} x1={r2(C + R * Math.cos(a))} y1={r2(C + R * Math.sin(a))} x2={r2(C + (R - 3) * Math.cos(a))} y2={r2(C + (R - 3) * Math.sin(a))} stroke="var(--color-navy-2)" strokeOpacity={0.5} />;
-          })}
           {/* facade orientation */}
           <g>
             <line x1={C} y1={C} x2={r2(C + R * Math.cos(fa))} y2={r2(C + R * Math.sin(fa))} stroke="var(--color-navy)" strokeDasharray="4 3" />
@@ -138,36 +134,26 @@ export function LightStudy({
           </g>
           {/* sun path */}
           <path d={arcD} fill="none" stroke="var(--color-navy)" strokeWidth={1.25} />
-          {path
-            .filter((p) => p.m % 60 < 10)
-            .map((p) => {
-              const q = polar(p.azimuth, p.altitude);
-              return <circle key={p.m} cx={q.x} cy={q.y} r={1.6} fill="var(--color-navy)" />;
-            })}
           {/* rays to sun */}
           <line x1={C} y1={C} x2={s.x} y2={s.y} stroke="var(--color-steel)" />
           <circle cx={s.x} cy={s.y} r={7} fill="var(--color-steel)" stroke="var(--color-navy)" />
         </svg>
 
-        <dl className="mt-6 grid grid-cols-2 gap-x-6 rule-t">
+        <dl className="mt-6 grid grid-cols-2 gap-x-6">
           {[
             [labels.sunrise, hhmm(bounds.rise)],
             [labels.sunset, hhmm(bounds.set)],
-            [labels.altitude, `${sun.altitude.toFixed(1)}°`],
-            [labels.azimuth, `${sun.azimuth.toFixed(0)}°`],
-            [labels.daylight, `${Math.floor(daylight / 60)} h ${String(daylight % 60).padStart(2, "0")}`],
-            [labels.facade, `${bearing}°`],
           ].map(([k2, v]) => (
-            <div key={k2} className="flex items-baseline justify-between rule-b py-2.5">
+            <div key={k2}>
               <dt className="t-label mute">{k2}</dt>
-              <dd className="t-mono">{v}</dd>
+              <dd className="t-small mt-1">{v}</dd>
             </div>
           ))}
         </dl>
       </div>
 
       {/* Controls */}
-      <div className="col-span-12 grid-12 gap-y-6 rule-t pt-6">
+      <div className="col-span-12 grid-12 gap-y-6 pt-2">
         <div className="col-span-12 lg:col-span-8">
           <label htmlFor={`${id}-t`} className="t-label mute flex justify-between">
             <span>{labels.time}</span>
@@ -183,11 +169,6 @@ export function LightStudy({
             aria-valuetext={`${hhmm(minutes)}, ${labels.altitude} ${sun.altitude.toFixed(0)}°`}
             className="av-range mt-4 w-full"
           />
-          <div className="t-mono mute mt-2 flex justify-between">
-            <span>{hhmm(bounds.rise)}</span>
-            <span>{hhmm((bounds.rise + bounds.set) / 2)}</span>
-            <span>{hhmm(bounds.set)}</span>
-          </div>
         </div>
         <fieldset className="col-span-12 lg:col-span-4">
           <legend className="t-label mute">{labels.season}</legend>

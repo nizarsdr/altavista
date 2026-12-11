@@ -49,21 +49,14 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
   const win = plate(p.ref, "window");
 
   const spec: [string, React.ReactNode][] = [
-    [L.reference, <span key="r" className="t-mono">{p.ref}</span>],
-    [L.location, `${p.locality} (${p.province}), ${regionName(p.region)}`],
-    [L.coordinates, <span key="c" className="t-mono">{coords(p.coords)}</span>],
-    [L.altitude, <span key="a" className="t-mono">{num(p.altitude)} {L.masl}</span>],
-    [L.orientation, <span key="o" className="inline-flex items-center gap-3">{orientationNames[p.orientation]} <span className="t-mono mute">{p.bearing}°</span><Compass bearing={p.bearing} /></span>],
+    [L.location, `${p.locality}, ${regionName(p.region)}`],
     [L.type, typeNames[p.type]],
-    [L.plot, <span key="p" className="t-mono">{plot(p.plot)}</span>],
-    [L.living, <span key="l" className="t-mono">{area(p.living)}{p.type === "land" ? " GFA" : ""}</span>],
-    [L.rooms, p.rooms ? <span key="ro" className="t-mono">{p.rooms} · {p.bedrooms} {P.bedrooms} · {p.bathrooms} {P.bathrooms}</span> : "—"],
-    [L.year, <span key="y" className="t-mono">{p.year}</span>],
-    [L.architect, p.architect],
-    [L.energy, <span key="e" className="t-mono">{p.energy}</span>],
-    [P.status, statusNames[p.status]],
-    [L.price, <span key="pr" className="t-mono">{price(p.price, L.onRequest)}</span>],
+    [L.living, `${area(p.living)}${p.type === "land" ? " GFA" : ""}`],
+    [L.plot, plot(p.plot)],
+    ...(p.bedrooms ? [[P.bedrooms.charAt(0).toUpperCase() + P.bedrooms.slice(1), String(p.bedrooms)] as [string, React.ReactNode]] : []),
+    [L.price, price(p.price, L.onRequest)],
   ];
+
 
   const gallery = plateViews.map((v) => ({ ...plate(p.ref, v), w: plateSize[v][0], h: plateSize[v][1], caption: P.captions[v] }));
 
@@ -91,54 +84,39 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
         <Image src={hero.src} alt={`${p.title}, ${p.locality}. ${P.galleryPlaceholder}.`} fill priority sizes="100vw" placeholder={hero.blur ? "blur" : "empty"} blurDataURL={hero.blur} className="object-cover" />
         <div className="absolute inset-0 bg-navy/35" />
         <div className="wrap relative flex h-full flex-col justify-between pb-10 pt-[calc(var(--nav-h)+2rem)]">
-          <div className="flex items-baseline justify-between">
+          <div>
             <Link href={href(locale, "/collection")} className="t-label u-wipe text-white">← {P.back}</Link>
-            <span className="t-mono text-white/80">{p.ref} · {statusNames[p.status]}</span>
           </div>
           <div>
             <p className="t-label text-white/80">{regionName(p.region)} · {p.locality}</p>
             <SplitReveal as="h1" className="t-display-l mt-5 max-w-[18ch] text-white">{p.title}</SplitReveal>
-            <div className="relative mt-10 grid-12 gap-y-4 pt-5">
-              <span className="absolute inset-x-0 top-0 h-px bg-white/35" />
-              <Crosshair className="-left-[5px] -top-[4px] text-white/60" />
-              <Crosshair className="-right-[5px] -top-[4px] text-white/60" />
-              <p className="t-lead col-span-12 text-white md:col-span-6">{p.summary}</p>
-              <p className="t-mono col-span-12 text-white/80 md:col-span-4 md:col-start-9 md:text-right">
-                {coords(p.coords)}
-                <br />
-                {num(p.altitude)} {L.masl} · {orientationNames[p.orientation]}
-              </p>
-            </div>
+            <p className="t-lead mt-8 max-w-[44ch] text-white">{p.summary}</p>
           </div>
         </div>
       </header>
 
       {/* 01 Data sheet */}
       <section className="wrap py-24 md:py-36" aria-labelledby="spec">
-        <SectionHead index="01" label={P.specs} aside={p.ref} />
+        <SectionHead index="01" label={P.specs} />
         <div className="mt-12 grid-12 gap-y-12">
           <div className="col-span-12 md:col-span-6 lg:col-span-6">
             <div className="md:sticky md:top-[calc(var(--nav-h)+2rem)]">
               <div className="relative aspect-[4/5] overflow-hidden">
                 <Image src={win.src} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" placeholder={win.blur ? "blur" : "empty"} blurDataURL={win.blur} className="object-cover" />
               </div>
-              <p className="t-mono mute mt-3 flex justify-between rule-t pt-3">
-                <span>{P.captions.window}</span>
-                <span>{P.galleryPlaceholder}</span>
-              </p>
             </div>
           </div>
           <div className="col-span-12 md:col-span-6 lg:col-span-5 lg:col-start-8">
-            <h2 id="spec" className="t-display-m">{P.specs}</h2>
-            <Reveal as="dl" className="mt-10 rule-t" stagger={0.04} y={8}>
+            <h2 id="spec" className="sr-only">{P.specs}</h2>
+            <Reveal as="dl" stagger={0.04} y={8}>
               {spec.map(([k, v]) => (
-                <div key={k} data-reveal-item className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] gap-4 rule-b py-3.5">
-                  <dt className="t-label mute self-center">{k}</dt>
+                <div key={k} data-reveal-item className="grid grid-cols-2 gap-4 rule-b py-4">
+                  <dt className="t-small mute">{k}</dt>
                   <dd className="t-small">{v}</dd>
                 </div>
               ))}
             </Reveal>
-            <p className="t-mono mute mt-4">{d.index.indicative}</p>
+            <p className="t-small mute mt-4">{d.index.indicative}</p>
             <div className="mt-10 flex flex-wrap gap-4">
               <a href={`/dossiers/${p.ref.toLowerCase()}.pdf`} className="btn" download>
                 {P.dossier} <span className="btn-arrow" aria-hidden="true" />
@@ -147,7 +125,6 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
                 {P.enquire} <span className="btn-arrow" aria-hidden="true" />
               </a>
             </div>
-            <p className="t-mono mute mt-3">{P.dossierNote}</p>
           </div>
         </div>
       </section>
@@ -163,13 +140,9 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
             ))}
           </div>
           <Reveal className="col-span-12 space-y-10 md:col-span-4 md:col-start-9">
-            <div data-reveal-item className="rule-t pt-4">
+            <div data-reveal-item>
               <h3 className="t-label mute">{P.history}</h3>
               <p className="t-small mt-3">{p.history}</p>
-            </div>
-            <div data-reveal-item className="rule-t pt-4">
-              <h3 className="t-label mute">{P.architect}</h3>
-              <p className="t-small mt-3">{p.architect}</p>
             </div>
           </Reveal>
         </div>
@@ -177,7 +150,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
 
       {/* 03 Gallery */}
       <section className="wrap pb-24 md:pb-36" aria-labelledby="gallery">
-        <SectionHead index="03" label={P.gallery} aside={P.galleryPlaceholder} />
+        <SectionHead index="03" label={P.gallery} />
         <h2 id="gallery" className="sr-only">{P.gallery}</h2>
         <div className="mt-12">
           <Gallery items={gallery} labels={{ open: P.open, close: P.close, prev: P.prev, next: P.next, of: P.of, placeholder: P.galleryPlaceholder }} />
@@ -187,7 +160,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
       {/* 04 Light study */}
       <section className="surface-white py-24 md:py-36" aria-labelledby="light">
         <div className="wrap">
-          <SectionHead index="04" label={P.light.label} aside={`${p.coords.lat.toFixed(4)}, ${p.coords.lon.toFixed(4)}`} />
+          <SectionHead index="04" label={P.light.label} />
           <div className="mt-10 grid-12 gap-y-6">
             <SplitReveal as="h2" className="t-display-m col-span-12 md:col-span-7"><span id="light">{P.light.title}</span></SplitReveal>
             <p className="t-body mute col-span-12 self-end md:col-span-4 md:col-start-9">{P.light.lead}</p>
@@ -200,30 +173,21 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
 
       {/* 05 Plans */}
       <section className="wrap py-24 md:py-36" aria-labelledby="plans">
-        <SectionHead index="05" label={P.plans.label} aside={area(p.living)} />
+        <SectionHead index="05" label={P.plans.label} />
         <h2 id="plans" className="sr-only">{P.plans.title}</h2>
         <div className="mt-12">
           <FloorPlan template={p.plan} living={p.living} plot={p.plot} labels={P.plans} />
         </div>
       </section>
 
-      {/* 06 Location */}
-      <section className="wrap pb-24 md:pb-36" aria-labelledby="loc">
-        <SectionHead index="06" label={P.location.label} aside={coords(p.coords)} />
-        <h2 id="loc" className="sr-only">{P.location.title}</h2>
-        <div className="mt-12">
-          <LocationPanel property={p} labels={{ ...P.location, altitude: L.altitude, coordinates: L.coordinates, masl: L.masl }} />
-        </div>
-      </section>
-
       {/* 07 Enquiry */}
       <section id="enquire" className="surface-navy scroll-mt-0 py-24 md:py-36" data-nav="dark" aria-labelledby="enq">
         <div className="wrap">
-          <SectionHead index="07" label={P.enquire} aside={p.ref} />
+          <SectionHead index="07" label={P.enquire} />
           <div className="mt-12 grid-12 gap-y-12">
             <div className="col-span-12 md:col-span-5">
               <h2 id="enq" className="t-display-m">
-                {P.enquireTitle} <span className="t-mono align-middle text-[0.5em]">{p.ref}</span>
+                {P.enquireTitle}
               </h2>
               <p className="t-body mute mt-6 max-w-[40ch]">{P.enquireText}</p>
             </div>
@@ -238,7 +202,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ local
       <Link href={href(locale, `/collection/${next.slug}`)} className="group block" data-cursor={P.nextResidence}>
         <div className="wrap grid-12 items-end gap-y-6 py-16 md:py-24">
           <div className="col-span-12 md:col-span-7">
-            <p className="t-label mute">{P.nextResidence} · {next.ref}</p>
+            <p className="t-label mute">{P.nextResidence}</p>
             <p className="t-display-m mt-4"><span className="u-wipe">{next.title}</span></p>
           </div>
           <div className="relative col-span-12 aspect-[16/7] overflow-hidden md:col-span-4 md:col-start-9">

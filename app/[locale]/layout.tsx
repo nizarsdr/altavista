@@ -6,8 +6,6 @@ import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/motion/Preloader";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { ScrollProgress } from "@/components/motion/ScrollProgress";
-import { Cursor } from "@/components/motion/Cursor";
 import { LegalModals } from "@/components/layout/LegalModals";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 
@@ -90,14 +88,12 @@ export default async function LocaleLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(agentLd) }} />
         <Preloader />
         <SmoothScroll />
-        <ScrollProgress />
         <Nav locale={locale} dict={dict} />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer locale={locale} dict={dict} />
         <div className="grain" aria-hidden="true" />
-        <Cursor />
         <LegalModals labels={dict.legal} />
         <CookieBanner labels={dict.cookie} />
       </body>

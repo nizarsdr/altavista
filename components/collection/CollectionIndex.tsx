@@ -206,23 +206,17 @@ export function CollectionIndex({
   return (
     <div>
       {/* Controls */}
-      <div className="grid-12 gap-y-6 rule-t pt-5">
-        <div className="col-span-12 flex items-baseline gap-3 lg:col-span-3">
-          <span className="t-display-m t-num" aria-live="polite" aria-atomic="true">
-            {String(filtered.length).padStart(2, "0")}
-          </span>
-          <span className="t-label mute">/ {String(rows.length).padStart(2, "0")} {labels.count}</span>
-        </div>
-
-        <fieldset className="col-span-12 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-5 md:grid-cols-4 lg:col-span-7">
+      <div className="grid-12 items-end gap-y-6">
+        <fieldset className="col-span-12 grid grid-cols-2 gap-x-[var(--gutter)] gap-y-5 md:col-span-6 lg:col-span-5">
           <legend className="sr-only">{labels.filters}</legend>
           <Select label={labels.region} value={region} onChange={(v) => change(() => setRegion(v))} all={labels.all} options={regions.map((r) => ({ value: r.id, label: r.name }))} />
           <Select label={labels.type} value={type} onChange={(v) => change(() => setType(v))} all={labels.all} options={types.map((t) => ({ value: t.id, label: t.name }))} />
-          <Select label={labels.priceBand} value={priceBand} onChange={(v) => change(() => setPriceBand(v))} all={labels.all} options={Object.entries(labels.priceBands).map(([value, label]) => ({ value, label }))} />
-          <Select label={labels.areaBand} value={areaBand} onChange={(v) => change(() => setAreaBand(v))} all={labels.all} options={Object.entries(labels.areaBands).map(([value, label]) => ({ value, label }))} />
         </fieldset>
 
-        <div className="col-span-12 flex items-end justify-between gap-6 lg:col-span-2 lg:flex-col lg:items-end">
+        <p className="t-label mute col-span-6 md:col-span-2 md:col-start-8" aria-live="polite" aria-atomic="true">
+          {filtered.length} {labels.count}
+        </p>
+        <div className="col-span-6 flex items-end justify-end gap-6 md:col-span-3 md:col-start-10">
           <div role="group" aria-label={labels.view} className="flex gap-4">
             {(["table", "map", "gallery"] as View[]).map((v) => (
               <button
@@ -237,9 +231,6 @@ export function CollectionIndex({
               </button>
             ))}
           </div>
-          <button type="button" onClick={reset} disabled={!anyFilter} className="t-label mute u-wipe disabled:opacity-30">
-            {labels.reset}
-          </button>
         </div>
       </div>
 
@@ -256,12 +247,8 @@ export function CollectionIndex({
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image src={r.src} alt="" fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" placeholder={r.blur ? "blur" : "empty"} blurDataURL={r.blur} className="object-cover transition-transform duration-[1400ms] ease-[var(--ease)] group-hover:scale-[1.03]" />
                   </div>
-                  <div className="mt-4 flex items-baseline justify-between rule-t pt-3">
-                    <span className="t-mono mute">{r.ref}</span>
-                    <span className="t-mono">{r.fPrice}</span>
-                  </div>
-                  <p className="t-heading mt-2"><span className="u-wipe">{r.title}</span></p>
-                  <p className="t-mono mute mt-2">{r.locality} · {r.fAltitude} · {r.fLiving}</p>
+                  <p className="t-heading mt-4"><span className="u-wipe">{r.title}</span></p>
+                  <p className="t-small mute mt-1">{r.locality} · {r.fPrice}</p>
                 </Link>
               </li>
             ))}
@@ -388,12 +375,8 @@ function Table({
         <caption className="sr-only">{labels.count}</caption>
         <thead className="hidden md:table-header-group">
           <tr className="rule-b">
-            <Th k="ref" className="w-[9%]">{labels.reference}</Th>
-            <Th className="w-[33%]">{labels.residence}</Th>
+            <Th className="w-[50%]">{labels.residence}</Th>
             <Th k="region">{labels.region}</Th>
-            <Th k="type">{labels.type}</Th>
-            <Th className="text-right">{labels.altitude}</Th>
-            <Th k="living" className="text-right">{labels.area}</Th>
             <Th k="price" className="text-right">{labels.price}</Th>
           </tr>
         </thead>
@@ -402,27 +385,20 @@ function Table({
             <tr
               key={r.ref}
               data-flip={r.ref}
-              className="group relative grid grid-cols-[auto_1fr] gap-x-4 rule-b py-4 transition-colors duration-500 hover:bg-stone-2/70 md:table-row md:py-0"
+              className="group relative flex items-baseline justify-between gap-4 rule-b py-5 transition-colors duration-500 hover:bg-stone-2/70 md:table-row md:py-0"
               onMouseEnter={() => setHover(r)}
             >
-              <td className="t-mono mute md:py-5">{r.ref}</td>
-              <td className="md:py-5 md:pr-6">
+              <td className="md:py-6 md:pr-6">
                 <Link href={r.href} className="t-small block font-normal after:absolute after:inset-0 after:content-['']" data-cursor={labels.view}>
                   <span className="u-wipe">{r.title}</span>
                 </Link>
-                <span className="t-mono mute mt-1 block">
+                <span className="t-small mute mt-1 block">
                   {r.locality}
                   {r.status !== "available" && <span className="ml-2 text-[var(--fg)]">· {r.statusName}</span>}
                 </span>
               </td>
-              <td className="t-small col-start-2 md:py-5">
-                <span className="md:hidden mute">{labels.region}: </span>
-                {r.regionName}
-              </td>
-              <td className="t-small col-start-2 md:py-5">{r.typeName}</td>
-              <td className="t-mono col-start-2 md:py-5 md:text-right">{r.fAltitude}</td>
-              <td className="t-mono col-start-2 md:py-5 md:text-right">{r.fLiving}</td>
-              <td className="t-mono col-start-2 md:py-5 md:text-right">{r.fPrice}</td>
+              <td className="t-small hidden md:table-cell md:py-6">{r.regionName}</td>
+              <td className="t-small shrink-0 text-right md:py-6">{r.fPrice}</td>
             </tr>
           ))}
         </tbody>

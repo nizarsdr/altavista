@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { setupGsap, gsap, reducedMotion, whenIntroDone, ScrollTrigger } from "@/lib/motion";
 import { ContourField } from "@/components/motion/ContourField";
-import { Crosshair } from "@/components/ui/Crosshair";
-import { dms } from "@/lib/format";
 
 export type HeroSlide = {
   ref: string;
@@ -43,9 +41,6 @@ export function Hero({
   const root = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [readout, setReadout] = useState({ lat: slides[0].lat, lon: slides[0].lon, alt: slides[0].altitude });
-  const readoutRef = useRef(readout);
-  const progress = useRef<HTMLSpanElement>(null);
 
   // Intro: headline mask reveal after the preloader opens
   useEffect(() => {
@@ -56,11 +51,9 @@ export function Hero({
     if (reducedMotion()) return;
     g.set(inner, { yPercent: 110 });
     g.set(fades, { opacity: 0, y: 12 });
-    g.set(el.querySelector("[data-rule]"), { scaleX: 0, transformOrigin: "0 50%" });
     const cancel = whenIntroDone(() => {
       const tl = g.timeline({ delay: 0.05 });
       tl.to(inner, { yPercent: 0, duration: 1.3, stagger: 0.12 })
-        .to(el.querySelector("[data-rule]"), { scaleX: 1, duration: 1.2 }, 0.3)
         .to(fades, { opacity: 1, y: 0, duration: 1, stagger: 0.06 }, 0.5);
     });
     // On scroll: image drifts, headline lifts and fades
@@ -76,17 +69,13 @@ export function Hero({
   // Advance slides
   useEffect(() => {
     if (paused || slides.length < 2 || reducedMotion()) return;
-    const bar = progress.current;
-    let tween: gsap.core.Tween | undefined;
-    if (bar) tween = gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: HOLD / 1000, ease: "none" });
     const id = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), HOLD);
     return () => {
       window.clearTimeout(id);
-      tween?.kill();
     };
   }, [index, paused, slides.length]);
 
-  // Crossfade + slow scale on the active plate; tick the readout
+  // Crossfade + slow scale on the active plate
   useEffect(() => {
     const el = root.current!;
     const imgs = el.querySelectorAll<HTMLElement>("[data-slide]");
@@ -95,23 +84,6 @@ export function Hero({
       const active = i === index;
       gsap.to(img, { opacity: active ? 1 : 0, duration: rm ? 0 : FADE, ease: "power1.inOut", overwrite: "auto" });
       if (active && !rm) gsap.fromTo(img.querySelector("img"), { scale: 1.06 }, { scale: 1, duration: HOLD / 1000 + FADE, ease: "none" });
-    });
-    const s = slides[index];
-    const from = { ...readoutRef.current };
-    const o = { t: 0 };
-    gsap.to(o, {
-      t: 1,
-      duration: rm ? 0 : 1.4,
-      ease: "av",
-      onUpdate: () => {
-        const v = {
-          lat: from.lat + (s.lat - from.lat) * o.t,
-          lon: from.lon + (s.lon - from.lon) * o.t,
-          alt: Math.round(from.alt + (s.altitude - from.alt) * o.t),
-        };
-        readoutRef.current = v;
-        setReadout(v);
-      },
     });
   }, [index, slides]);
 
@@ -151,7 +123,7 @@ export function Hero({
         ))}
         {/* Uniform scrim for legibility (not a gradient) */}
         <div className="absolute inset-0 bg-navy/35" />
-        <ContourField ink="white" opacity={0.11} density={7} scale={1.2} seed={3} />
+        <ContourField ink="white" opacity={0.07} density={5} scale={1.2} seed={3} />
       </div>
 
       {/* Copy */}
@@ -166,45 +138,25 @@ export function Hero({
           ))}
         </h1>
 
-        <div className="relative mt-10 md:mt-14">
-          <div data-rule className="absolute inset-x-0 top-0 h-px bg-white/35" />
-          <Crosshair className="-left-[5px] -top-[4px] text-white/60" />
-          <Crosshair className="-right-[5px] -top-[4px] text-white/60" />
-          <div className="grid-12 gap-y-6 pt-5">
+        <div className="mt-10 md:mt-14">
+          <div className="grid-12 gap-y-6">
             <p data-fade className="t-lead col-span-12 text-white md:col-span-6 lg:col-span-5">
               {sub}
             </p>
 
-            {/* Readout of the displayed property */}
-            <div data-fade className="col-span-12 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="t-label text-white/70">{labels.viewing}</span>
-                <span className="t-mono text-white/70">
-                  {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-                </span>
-              </div>
-              <Link href={s.href} className="group mt-2 block" data-cursor="View">
-                <span className="t-mono text-white">{s.ref}</span>
-                <span className="t-small ml-3 text-white u-wipe">{s.title}</span>
+            {/* The residence on screen: name only */}
+            <div data-fade className="col-span-12 flex items-end justify-between gap-6 md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
+              <Link href={s.href} className="t-small text-white u-wipe" data-cursor="View">
+                {s.title}
               </Link>
-              <p className="t-mono mt-2 text-white/75" aria-live="off">
-                <span className="t-num">{dms(readout.lat, "lat")}</span> <span className="t-num">{dms(readout.lon, "lon")}</span>
-                <br />
-                <span className="t-num">{readout.alt.toLocaleString("en-GB").replace(",", " ")}</span> {labels.masl} · {s.orientation} · {s.place}
-              </p>
-              <div className="mt-4 flex items-center gap-4">
-                <span className="relative h-px flex-1 bg-white/20">
-                  <span ref={progress} className="absolute inset-0 origin-left bg-steel" style={{ transform: "scaleX(0)" }} />
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPaused((p) => !p)}
-                  className="t-label text-white/80 hover:text-white"
-                  aria-pressed={paused}
-                >
-                  {paused ? labels.play : labels.pause}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setPaused((p) => !p)}
+                className="t-label shrink-0 text-white/70 hover:text-white"
+                aria-pressed={paused}
+              >
+                {paused ? labels.play : labels.pause}
+              </button>
             </div>
           </div>
         </div>

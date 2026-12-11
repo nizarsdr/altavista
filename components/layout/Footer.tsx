@@ -33,7 +33,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
 
         {/* Columns */}
-        <div className="relative mt-20 grid-12 gap-y-10 rule-t pt-8 md:mt-28">
+        <div className="relative mt-20 grid-12 gap-y-10 md:mt-28">
           <Crosshair className="-left-[5px] -top-[5px] mute" />
           <Crosshair className="-right-[5px] -top-[5px] mute" />
 
@@ -88,10 +88,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         </div>
 
         {/* Regulatory + disclaimer */}
-        <div className="mt-16 grid-12 gap-y-6 rule-t pt-6">
+        <div className="mt-16 grid-12 gap-y-6">
           <h2 className="t-label mute col-span-12 lg:col-span-2">{f.regulatory}</h2>
           {/* PLACEHOLDER regulatory data — see content/site.ts */}
-          <p className="t-mono mute col-span-12 lg:col-span-4">
+          <p className="t-small mute col-span-12 lg:col-span-4">
             {company.name} · {company.regulatory.uid}
             <br />
             {company.regulatory.rea} · {company.regulatory.piva}
@@ -111,7 +111,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
       <div className="wrap mt-6 pb-8">
         <div className="flex flex-col gap-3 rule-t pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className="t-mono mute">
+        <p className="t-small mute">
           © {year} {company.name}. {f.rights}
         </p>
         <a href={company.endorsement.url} className="t-label u-wipe" rel="noopener">

@@ -144,51 +144,13 @@ export function FloorPlan({
             </g>
           </svg>
         </div>
-        <p className="t-mono mute mt-3">{labels.indicative}</p>
       </div>
 
       {/* Room schedule */}
       <div className="col-span-12 lg:col-span-4">
-        <table className="w-full">
-          <caption className="t-label mute pb-3 text-left">{floor.name}</caption>
-          <thead className="sr-only">
-            <tr>
-              <th scope="col">{labels.room}</th>
-              <th scope="col">{labels.area}</th>
-            </tr>
-          </thead>
-          <tbody className="rule-t">
-            {rooms.map((r) => (
-              <tr
-                key={r.id}
-                tabIndex={0}
-                onMouseEnter={() => setHover(r.id)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(r.id)}
-                onBlur={() => setHover(null)}
-                className={`rule-b transition-colors duration-500 outline-none focus-visible:bg-stone-2 ${hover === r.id ? "bg-stone-2" : ""}`}
-              >
-                <td className="t-small py-2.5 pl-1">
-                  {r.name}
-                  {r.outdoor && <span className="mute"> ·  ext.</span>}
-                </td>
-                <td className="t-mono py-2.5 pr-1 text-right">{r.area}&thinsp;m²</td>
-              </tr>
-            ))}
-          </tbody>
-          <tfoot>
-            {plan.floors.length > 1 && (
-              <tr className="rule-b">
-                <th scope="row" className="t-label mute py-3 pl-1 text-left font-medium">{labels.floorTotal}</th>
-                <td className="t-mono py-3 pr-1 text-right">{indoorTotal}&thinsp;m²</td>
-              </tr>
-            )}
-            <tr>
-              <th scope="row" className="t-label py-3 pl-1 text-left font-medium">{plan.site ? labels.plot : labels.total}</th>
-              <td className="t-mono py-3 pr-1 text-right">{plan.site && plot ? plot : living}&thinsp;m²</td>
-            </tr>
-          </tfoot>
-        </table>
+        <p className="t-label mute">{plan.site ? labels.plot : labels.total}</p>
+        <p className="t-display-m mt-3">{plan.site && plot ? plot : living}&thinsp;m²</p>
+        <p className="t-small mute mt-6 max-w-[32ch]">{labels.indicative}</p>
       </div>
     </div>
   );
@@ -211,9 +173,6 @@ function RoomShape({ r, on, hatch, site, onEnter, onLeave }: { r: Room & { area:
       <g data-label>
         <text x={r.x + 1.6} y={r.y + 3.4} fontSize={fs} fontFamily="var(--font-sans)" fill="var(--color-navy)">
           {r.name}
-        </text>
-        <text x={r.x + 1.6} y={r.y + 3.4 + fs * 1.3} fontSize={fs * 0.85} fontFamily="var(--font-mono)" fill="var(--color-mute)">
-          {r.area} m²
         </text>
       </g>
     </g>
